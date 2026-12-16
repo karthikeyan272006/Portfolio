@@ -84,35 +84,36 @@ export const ProjectCard = ({ project }) => {
                     </div>
                 )}
 
-                <div className="project-card-actions" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                    <Link to={`/projects/${id}`} className="btn btn-primary btn-sm">
+                <div className="project-card-actions" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
+                    <Link to={`/projects/${id}`} className="btn btn-primary btn-sm" id={`btn-details-${id}`}>
                         View Details <ArrowRight size={14} />
                     </Link>
 
-                    {github && (
+                    <Link
+                        to={`/projects/${id}?dashboard=true`}
+                        state={{ openDashboard: true }}
+                        className="btn btn-outline btn-sm"
+                        style={{ borderColor: '#f59e0b', color: '#d97706', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
+                        title="View Interactive Dashboard"
+                        id={`btn-dashboard-${id}`}
+                    >
+                        <Sparkles size={14} /> View Dashboard
+                    </Link>
+
+                    {(github || project.codeLink) && (
                         <a
-                            href={github}
+                            href={github || project.codeLink}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="btn btn-secondary btn-sm"
-                            title="View GitHub Repository"
+                            title="View Source Code on GitHub"
+                            id={`btn-github-${id}`}
                         >
-                            <Github size={14} /> Code
-                        </a>
-                    )}
-
-                    {demo && (
-                        <a
-                            href={demo}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn btn-outline btn-sm"
-                            title="View Live Dashboard / Demo"
-                        >
-                            <ExternalLink size={14} /> Demo
+                            <Github size={14} /> GitHub
                         </a>
                     )}
                 </div>
+
             </div>
         </motion.article>
     );

@@ -33,12 +33,14 @@ export const projects = [
     description: "End-to-end Power BI dashboard analyzing BlinkIT's grocery sales data — covering outlet performance, item-type revenue splits, and tier-wise sales trends across locations.",
     tools: ["Power BI", "DAX", "Excel", "Data Modeling"],
     image: "/blinkit%20dashboard/dashboard_snap.png",
-    github: "",
+    github: "https://github.com/karthikeyan272006/data_analysis_project/",
     demo: "",
-    // Power BI "Publish to Web" embed URL — paste your link here
+    // Power BI "Publish to Web" embed URL — paste your link here (e.g. https://app.powerbi.com/view?r=...)
     powerbiLink: "",
     // GitHub repository link for this project
-    codeLink: "",
+    codeLink: "https://github.com/karthikeyan272006/data_analysis_project",
+    // Direct link to download project files from GitHub (read-only)
+    downloadUrl: "https://github.com/karthikeyan272006/data_analysis_project/archive/refs/heads/main.zip",
     objective: "Analyze BlinkIT grocery outlet data to uncover top-selling item categories, high-performing outlet types, and regional sales distribution for strategic decision-making.",
     businessProblem: "BlinkIT needed visibility into which outlet tiers and item categories drive the most revenue, and where performance gaps exist across Tier 1, 2, and 3 locations.",
     dataset: "BlinkIT Grocery Data (Excel) with sales records across multiple outlet tiers, item types, and outlet sizes.",

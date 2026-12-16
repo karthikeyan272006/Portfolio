@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link, useLocation } from 'react-router-dom';
 import { getProjectById } from '../data/projects';
 import { personalData } from '../data/personal';
+
 import {
     ArrowLeft,
     Github,
@@ -21,7 +22,11 @@ import {
     X,
     Mail,
     User,
-    MessageSquare
+    MessageSquare,
+    ShieldCheck,
+    Lock,
+    FolderDown,
+    FileSpreadsheet
 } from 'lucide-react';
 
 /* ─── Download Request Modal ─────────────────────────────────────────── */
@@ -191,21 +196,67 @@ const PowerBIModal = ({ project, onClose }) => {
                         />
                     </div>
                 ) : (
-                    <div className="powerbi-placeholder">
-                        <div className="powerbi-placeholder-icon">📊</div>
-                        <h3>Dashboard Link Not Configured</h3>
-                        <p>
-                            To enable live Power BI viewing, add your{' '}
-                            <strong>Publish-to-Web</strong> embed URL in{' '}
-                            <code>src/data/projects.js</code> under the{' '}
-                            <code>powerbiLink</code> field for this project.
+                    <div className="powerbi-placeholder" style={{ padding: '2rem 1.5rem', textAlign: 'center' }}>
+                        <div style={{ marginBottom: '1.25rem' }}>
+                            <img
+                                src={project.image || "/blinkit%20dashboard/dashboard_snap.png"}
+                                alt={project.title}
+                                style={{
+                                    maxWidth: '100%',
+                                    maxHeight: '320px',
+                                    margin: '0 auto',
+                                    borderRadius: 'var(--radius-md)',
+                                    border: '1px solid var(--border-color)',
+                                    boxShadow: 'var(--shadow-md)',
+                                    objectFit: 'cover'
+                                }}
+                            />
+                        </div>
+
+                        <h3 style={{ fontSize: '1.25rem', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
+                            Power BI Dashboard Preview
+                        </h3>
+                        <p style={{ color: 'var(--text-secondary)', fontSize: '0.925rem', maxWidth: '600px', margin: '0 auto 1.25rem auto' }}>
+                            You can view the full dashboard screenshot above, download the raw <strong>.pbix file</strong> from GitHub, or paste your Power BI <strong>Publish to Web</strong> link into <code>src/data/projects.js</code> for live web interaction.
                         </p>
-                        <ol className="powerbi-steps">
-                            <li>Open your report in Power BI Desktop / Service</li>
-                            <li>Go to <strong>File → Publish to web (public)</strong></li>
-                            <li>Copy the <strong>embed URL</strong> (iframe src)</li>
-                            <li>Paste it in <code>projects.js → powerbiLink</code></li>
-                        </ol>
+
+                        <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
+                            <a
+                                href={project.codeLink || "https://github.com/karthikeyan272006/data_analysis_project"}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="btn btn-primary btn-sm"
+                            >
+                                <Github size={15} /> View .pbix &amp; Data on GitHub
+                            </a>
+                            <a
+                                href={project.downloadUrl || "https://github.com/karthikeyan272006/data_analysis_project/archive/refs/heads/main.zip"}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="btn btn-secondary btn-sm"
+                            >
+                                <FolderDown size={15} /> Download Project Folder
+                            </a>
+                        </div>
+
+                        <div
+                            style={{
+                                textAlign: 'left',
+                                backgroundColor: 'var(--bg-tertiary)',
+                                padding: '1rem 1.25rem',
+                                borderRadius: 'var(--radius-md)',
+                                border: '1px solid var(--border-color)',
+                                fontSize: '0.85rem'
+                            }}
+                        >
+                            <strong style={{ color: 'var(--text-primary)' }}>💡 How to enable Live Web View inside this modal:</strong>
+                            <ol className="powerbi-steps" style={{ marginTop: '0.4rem', paddingLeft: '1.25rem', color: 'var(--text-secondary)' }}>
+                                <li>Open your report in Power BI Desktop / Service</li>
+                                <li>Go to <strong>File → Publish to web (public)</strong></li>
+                                <li>Copy the <strong>embed URL</strong> (iframe src)</li>
+                                <li>Paste it into <code>src/data/projects.js → powerbiLink</code></li>
+                            </ol>
+                        </div>
                     </div>
                 )}
             </div>
@@ -216,9 +267,14 @@ const PowerBIModal = ({ project, onClose }) => {
 /* ─── Main ProjectDetails Page ───────────────────────────────────────── */
 export const ProjectDetails = () => {
     const { id } = useParams();
+    const location = useLocation();
+    const searchParams = new URLSearchParams(location.search);
+    const autoDashboard = searchParams.get('dashboard') === 'true' || location.state?.openDashboard;
+
     const project = getProjectById(id);
     const [showDownloadModal, setShowDownloadModal] = useState(false);
-    const [showPowerBIModal, setShowPowerBIModal] = useState(false);
+    const [showPowerBIModal, setShowPowerBIModal] = useState(Boolean(autoDashboard));
+
 
     if (!project) {
         return (
@@ -283,21 +339,21 @@ export const ProjectDetails = () => {
                         </div>
 
                         {/* ─── Primary Action Buttons ─── */}
-                        <div className="project-action-buttons">
+                        <div className="project-action-buttons" style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', alignItems: 'center' }}>
                             {/* View Dashboard (Power BI) */}
                             {isPowerBI && (
                                 <button
                                     id="btn-view-dashboard"
                                     className="btn btn-powerbi"
                                     onClick={() => setShowPowerBIModal(true)}
-                                    title="View live Power BI dashboard"
+                                    title="View live Power BI interactive dashboard"
                                 >
-                                    <BarChart3 size={15} />
+                                    <BarChart3 size={16} />
                                     View Dashboard
                                 </button>
                             )}
 
-                            {/* View Code */}
+                            {/* View Code on GitHub */}
                             {(codeLink || github) && (
                                 <a
                                     id="btn-view-code"
@@ -305,10 +361,26 @@ export const ProjectDetails = () => {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="btn btn-code"
-                                    title="View source code on GitHub"
+                                    title="View project source files on GitHub (Read-Only access)"
                                 >
-                                    <Code2 size={15} />
-                                    View Code
+                                    <Github size={16} />
+                                    View Code (GitHub)
+                                </a>
+                            )}
+
+                            {/* Download Folder from GitHub */}
+                            {(project.downloadUrl || codeLink || github) && (
+                                <a
+                                    id="btn-download-folder"
+                                    href={project.downloadUrl || codeLink || github}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="btn btn-secondary"
+                                    style={{ borderColor: 'var(--accent-border)' }}
+                                    title="Download folder / zip from GitHub"
+                                >
+                                    <FolderDown size={16} style={{ color: 'var(--accent-primary)' }} />
+                                    Download Folder
                                 </a>
                             )}
 
@@ -317,12 +389,69 @@ export const ProjectDetails = () => {
                                 id="btn-request-download"
                                 className="btn btn-download-req"
                                 onClick={() => setShowDownloadModal(true)}
-                                title="Request project files"
+                                title="Request project files directly via email"
                             >
-                                <Download size={15} />
-                                Request Download
+                                <Download size={16} />
+                                Request Files
                             </button>
                         </div>
+                    </div>
+                </div>
+
+                {/* ─── GitHub Public Access & Security Guarantee Banner ─── */}
+                <div
+                    className="github-security-banner"
+                    style={{
+                        padding: '1.25rem 1.5rem',
+                        marginBottom: '2.5rem',
+                        borderRadius: 'var(--radius-lg)',
+                        background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(99, 102, 241, 0.05))',
+                        border: '1px solid var(--accent-border)',
+                        display: 'flex',
+                        alignItems: 'flex-start',
+                        gap: '1rem'
+                    }}
+                >
+                    <div
+                        style={{
+                            width: '42px',
+                            height: '42px',
+                            borderRadius: 'var(--radius-md)',
+                            backgroundColor: 'var(--accent-subtle)',
+                            color: 'var(--accent-primary)',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            flexShrink: 0,
+                            marginTop: '0.2rem'
+                        }}
+                    >
+                        <ShieldCheck size={24} />
+                    </div>
+                    <div style={{ flex: 1 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
+                            <h4 style={{ fontSize: '1rem', fontWeight: '700', color: 'var(--text-primary)', margin: 0 }}>
+                                GitHub Data Access &amp; Security Guarantee
+                            </h4>
+                            <span
+                                style={{
+                                    fontSize: '0.725rem',
+                                    fontWeight: '700',
+                                    padding: '0.15rem 0.5rem',
+                                    borderRadius: '999px',
+                                    backgroundColor: 'rgba(16, 185, 129, 0.15)',
+                                    color: '#10b981',
+                                    border: '1px solid rgba(16, 185, 129, 0.3)'
+                                }}
+                            >
+                                Read-Only Protected
+                            </span>
+                        </div>
+                        <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', margin: 0, lineHeight: '1.5' }}>
+                            <strong>View &amp; Download Access:</strong> Visitors can view all project files, datasets (Excel/CSV), and Power BI reports (<code>.pbix</code>) on GitHub and download the repository folder.
+                            <br />
+                            <strong>Security Protection:</strong> Public visitors <strong>cannot modify, edit, or delete</strong> any files in your GitHub repository — GitHub strictly enforces read-only access for non-owners.
+                        </p>
                     </div>
                 </div>
 
@@ -427,21 +556,25 @@ export const ProjectDetails = () => {
                         <ArrowLeft size={16} /> Return to Projects Grid
                     </Link>
                 </div>
-            </div>
+            </div >
 
             {/* Modals */}
-            {showDownloadModal && (
-                <DownloadRequestModal
-                    project={project}
-                    onClose={() => setShowDownloadModal(false)}
-                />
-            )}
-            {showPowerBIModal && (
-                <PowerBIModal
-                    project={project}
-                    onClose={() => setShowPowerBIModal(false)}
-                />
-            )}
+            {
+                showDownloadModal && (
+                    <DownloadRequestModal
+                        project={project}
+                        onClose={() => setShowDownloadModal(false)}
+                    />
+                )
+            }
+            {
+                showPowerBIModal && (
+                    <PowerBIModal
+                        project={project}
+                        onClose={() => setShowPowerBIModal(false)}
+                    />
+                )
+            }
         </>
     );
 };

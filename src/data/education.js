@@ -16,10 +16,10 @@ export const educationData = [
     {
         id: "edu-2",
         degree: "Higher Secondary Certificate (HSC - 12th)",
-        institution: "Arulmigu Meenakshi Amman Higher Secondary School",
+        institution: "kanchipuram Arulmigu Ekambaranathar Higher Secondary School",
         duration: "2022 – 2023",
         grade: "87%",
-        location: "Kancheepuram, Tamil Nadu",
+        location: "Chennai, Tamil Nadu",
         details: "Completed Higher Secondary education with 87% overall marks, specializing in Mathematics, Physics, Chemistry, and Computer Science.",
         highlights: [
             "Secured 87% in HSC board examinations",
@@ -29,10 +29,10 @@ export const educationData = [
     {
         id: "edu-3",
         degree: "Secondary School Leaving Certificate (SSLC - 10th)",
-        institution: "Arulmigu Meenakshi Amman Higher Secondary School",
+        institution: "kanchipuram Arulmigu Ekambaranathar Higher Secondary School",
         duration: "2020 – 2021",
         grade: "94%",
-        location: "Kancheepuram, Tamil Nadu",
+        location: "Chennai, Tamil Nadu",
         details: "Completed Secondary School Leaving Certificate (SSLC) with 94% distinction across core academic subjects.",
         highlights: [
             "Secured 94% distinction in SSLC board examinations"
