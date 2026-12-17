@@ -2,6 +2,7 @@ import React from 'react';
 import { Mail, Linkedin, Github, ExternalLink } from 'lucide-react';
 import { personalData } from '../data/personal';
 import { ContactForm } from '../components/ContactForm';
+import { SeoHead } from '../components/SeoHead';
 
 // Helper to ensure all external links have a proper http/https scheme for href
 const formatUrl = (url) => {
@@ -48,7 +49,18 @@ export const Contact = () => {
     ];
 
     return (
-        <div className="contact-page container" style={{ padding: '3rem 1.5rem' }}>
+        <>
+            <SeoHead
+                title="Contact Karthikeyan | Hire Data Analyst, SQL & Power BI Developer"
+                description="Contact Karthikeyan for Data Analyst, Business Intelligence Analyst, SQL Developer, and Power BI Developer roles via email, LinkedIn, GitHub, or the contact form."
+                keywords="Contact Karthikeyan, Hire Karthikeyan Data Analyst, Karthikeyan Portfolio, LinkedIn, GitHub"
+                path="/contact"
+                breadcrumbs={[
+                    { name: 'Home', path: '/' },
+                    { name: 'Contact', path: '/contact' }
+                ]}
+            />
+            <div className="contact-page container" style={{ padding: '3rem 1.5rem' }}>
             <div className="section-header">
                 <span className="section-subtitle">Get In Touch</span>
                 <h1 className="section-title">Let's Connect</h1>
@@ -135,6 +147,7 @@ export const Contact = () => {
                 </div>
             </div>
         </div>
+        </>
     );
 };
 

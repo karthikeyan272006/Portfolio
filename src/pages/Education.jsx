@@ -1,6 +1,7 @@
 import React from 'react';
 import { educationData, academicAchievements } from '../data/education';
 import { Timeline } from '../components/Timeline';
+import { SeoHead } from '../components/SeoHead';
 import { Trophy, Laptop, Award, Medal } from 'lucide-react';
 
 const iconMap = {
@@ -12,7 +13,18 @@ const iconMap = {
 
 export const Education = () => {
     return (
-        <div className="education-page container" style={{ padding: '3rem 1.5rem' }}>
+        <>
+            <SeoHead
+                title="Education & Academic Achievements | Karthikeyan Portfolio"
+                description="Karthikeyan's academic background: B.Tech in Information Technology at Jeppiaar Institute of Technology (8.5 CGPA, 1st Year Overall Topper) and foundational coursework."
+                keywords="Karthikeyan Education, Jeppiaar Institute of Technology, B.Tech IT, Karthikeyan Portfolio, Karthikeyan Data Analyst"
+                path="/education"
+                breadcrumbs={[
+                    { name: 'Home', path: '/' },
+                    { name: 'Education', path: '/education' }
+                ]}
+            />
+            <div className="education-page container" style={{ padding: '3rem 1.5rem' }}>
             <div className="section-header">
                 <span className="section-subtitle">Academic Background</span>
                 <h1 className="section-title">Education</h1>
@@ -58,6 +70,7 @@ export const Education = () => {
                 </div>
             )}
         </div>
+        </>
     );
 };
 

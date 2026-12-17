@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { useParams, Link, useLocation } from 'react-router-dom';
 import { getProjectById } from '../data/projects';
 import { personalData } from '../data/personal';
+import { SeoHead } from '../components/SeoHead';
+import { SITE_URL, DEFAULT_OG_IMAGE } from '../data/seo';
 
 import {
     ArrowLeft,
@@ -199,8 +201,12 @@ const PowerBIModal = ({ project, onClose }) => {
                     <div className="powerbi-placeholder" style={{ padding: '2rem 1.5rem', textAlign: 'center' }}>
                         <div style={{ marginBottom: '1.25rem' }}>
                             <img
-                                src={project.image || "/blinkit%20dashboard/dashboard_snap.png"}
-                                alt={project.title}
+                                src={project.image || "/project/blinkit-sales-performance/blinkit-power-bi-sales-dashboard.jpg"}
+                                alt={`${project.title} preview`}
+                                width={855}
+                                height={482}
+                                loading="lazy"
+                                decoding="async"
                                 style={{
                                     maxWidth: '100%',
                                     maxHeight: '320px',
@@ -278,15 +284,27 @@ export const ProjectDetails = () => {
 
     if (!project) {
         return (
-            <div className="container" style={{ padding: '5rem 1.5rem', textAlign: 'center' }}>
-                <h2>Project Not Found</h2>
-                <p style={{ margin: '1rem 0 2rem 0', color: 'var(--text-secondary)' }}>
-                    The requested project could not be located.
-                </p>
-                <Link to="/projects" className="btn btn-primary">
-                    <ArrowLeft size={16} /> Back to Projects Grid
-                </Link>
-            </div>
+            <>
+                <SeoHead
+                    title="Project Not Found | Karthikeyan Portfolio"
+                    description="The requested data analytics project could not be found in Karthikeyan's portfolio."
+                    path={location.pathname}
+                    robots="noindex, follow"
+                    breadcrumbs={[
+                        { name: 'Home', path: '/' },
+                        { name: 'Projects', path: '/projects' }
+                    ]}
+                />
+                <div className="container" style={{ padding: '5rem 1.5rem', textAlign: 'center' }}>
+                    <h1>Project Not Found</h1>
+                    <p style={{ margin: '1rem 0 2rem 0', color: 'var(--text-secondary)' }}>
+                        The requested project could not be located.
+                    </p>
+                    <Link to="/projects" className="btn btn-primary">
+                        <ArrowLeft size={16} /> Back to Projects Grid
+                    </Link>
+                </div>
+            </>
         );
     }
 
@@ -311,9 +329,39 @@ export const ProjectDetails = () => {
     } = project;
 
     const isPowerBI = category === 'Power BI';
+    const projectPath = `/projects/${project.id}`;
+    const projectImageUrl = project.image
+        ? (project.image.startsWith('http') ? project.image : `${SITE_URL}${project.image}`)
+        : DEFAULT_OG_IMAGE;
 
     return (
         <>
+            <SeoHead
+                title={`${title} | Karthikeyan ${category || 'Data Analytics'} Project`}
+                description={description}
+                keywords={`${title}, ${tools.join(', ')}, Karthikeyan Portfolio, Karthikeyan Data Analyst, Power BI Dashboard Projects`}
+                path={projectPath}
+                ogType="article"
+                ogImage={projectImageUrl}
+                ogImageAlt={`${title} - ${category} project by Karthikeyan`}
+                breadcrumbs={[
+                    { name: 'Home', path: '/' },
+                    { name: 'Projects', path: '/projects' },
+                    { name: title, path: projectPath }
+                ]}
+                schemaNodes={[
+                    {
+                        '@type': 'CreativeWork',
+                        '@id': `${SITE_URL}${projectPath}#project`,
+                        name: title,
+                        description: description,
+                        url: `${SITE_URL}${projectPath}`,
+                        image: projectImageUrl,
+                        keywords: tools.join(', '),
+                        author: { '@id': `${SITE_URL}/#person` }
+                    }
+                ]}
+            />
             <div className="project-details-page container" style={{ padding: '3rem 1.5rem' }}>
                 {/* Top Back Link */}
                 <Link to="/projects" className="back-link">
@@ -430,9 +478,9 @@ export const ProjectDetails = () => {
                     </div>
                     <div style={{ flex: 1 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
-                            <h4 style={{ fontSize: '1rem', fontWeight: '700', color: 'var(--text-primary)', margin: 0 }}>
+                            <h2 style={{ fontSize: '1rem', fontWeight: '700', color: 'var(--text-primary)', margin: 0 }}>
                                 GitHub Data Access &amp; Security Guarantee
-                            </h4>
+                            </h2>
                             <span
                                 style={{
                                     fontSize: '0.725rem',
@@ -457,9 +505,9 @@ export const ProjectDetails = () => {
 
                 {/* Project Workflow Methodology Flowchart */}
                 <div style={{ marginBottom: '3rem' }}>
-                    <h3 style={{ fontSize: '1.1rem', fontWeight: '700', marginBottom: '1rem', color: 'var(--text-primary)' }}>
+                    <h2 style={{ fontSize: '1.1rem', fontWeight: '700', marginBottom: '1rem', color: 'var(--text-primary)' }}>
                         Project Analytical Workflow
-                    </h3>
+                    </h2>
                     <div className="methodology-flowchart">
                         {(methodology.length > 0
                             ? methodology
@@ -479,39 +527,47 @@ export const ProjectDetails = () => {
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '2rem' }}>
                     {/* Business Problem & Objective */}
                     <div className="project-section-block">
-                        <h3><TrendingUp size={20} style={{ color: 'var(--accent-primary)' }} /> Business Problem</h3>
+                        <h2><TrendingUp size={20} style={{ color: 'var(--accent-primary)' }} /> Business Problem</h2>
                         <p>{businessProblem || "Business challenge statement describing the core operational friction or analytical objective."}</p>
 
-                        <h3 style={{ marginTop: '1.75rem' }}><CheckCircle size={20} style={{ color: 'var(--accent-primary)' }} /> Analytical Objective</h3>
+                        <h2 style={{ marginTop: '1.75rem' }}><CheckCircle size={20} style={{ color: 'var(--accent-primary)' }} /> Analytical Objective</h2>
                         <p>{objective || "Key target deliverables and decision support goals of the analytical workflow."}</p>
                     </div>
 
                     {/* Dataset & Tools */}
                     <div className="project-section-block">
-                        <h3><Database size={20} style={{ color: 'var(--accent-primary)' }} /> Dataset Architecture</h3>
+                        <h2><Database size={20} style={{ color: 'var(--accent-primary)' }} /> Dataset Architecture</h2>
                         <p>{dataset || "Dataset specifications, features, volume, and data sources utilized for analysis."}</p>
                     </div>
 
                     {/* Data Cleaning & Preprocessing */}
                     <div className="project-section-block">
-                        <h3><Filter size={20} style={{ color: 'var(--accent-primary)' }} /> Data Cleaning & Preprocessing</h3>
+                        <h2><Filter size={20} style={{ color: 'var(--accent-primary)' }} /> Data Cleaning & Preprocessing</h2>
                         <p>{dataCleaning || "Details on missing value handling, deduplication, data type casting, and schema standardization."}</p>
                     </div>
 
                     {/* Analytical Techniques */}
                     <div className="project-section-block">
-                        <h3><BarChart2 size={20} style={{ color: 'var(--accent-primary)' }} /> Exploratory & Advanced Analysis</h3>
+                        <h2><BarChart2 size={20} style={{ color: 'var(--accent-primary)' }} /> Exploratory & Advanced Analysis</h2>
                         <p>{analysis || "Exploratory data analysis, SQL CTE queries, statistical calculations, and DAX metric formulation."}</p>
                     </div>
 
                     {/* Visualizations / Dashboard Gallery */}
                     {visualizations.length > 0 && (
                         <div className="project-section-block">
-                            <h3><PieChart size={20} style={{ color: 'var(--accent-primary)' }} /> Dashboards & Visualizations</h3>
+                            <h2><PieChart size={20} style={{ color: 'var(--accent-primary)' }} /> Dashboards & Visualizations</h2>
                             <div className="gallery-grid">
                                 {visualizations.map((vis, idx) => (
                                     <div key={idx} className="gallery-item">
-                                        <img src={vis.url} alt={vis.title} className="gallery-image" />
+                                        <img
+                                            src={vis.url}
+                                            alt={`${vis.title} - ${vis.caption}`}
+                                            width={855}
+                                            height={482}
+                                            loading="lazy"
+                                            decoding="async"
+                                            className="gallery-image"
+                                        />
                                         <div className="gallery-caption">
                                             <strong>{vis.title}:</strong> {vis.caption}
                                         </div>
@@ -524,7 +580,7 @@ export const ProjectDetails = () => {
                     {/* Key Findings / Insights */}
                     {insights.length > 0 && (
                         <div className="project-section-block">
-                            <h3><Lightbulb size={20} style={{ color: '#f59e0b' }} /> Key Analytical Insights</h3>
+                            <h2><Lightbulb size={20} style={{ color: '#f59e0b' }} /> Key Analytical Insights</h2>
                             <div className="insights-grid">
                                 {insights.map((insight, idx) => (
                                     <div key={idx} className="insight-card">
@@ -538,7 +594,7 @@ export const ProjectDetails = () => {
                     {/* Business Recommendations */}
                     {recommendations.length > 0 && (
                         <div className="project-section-block">
-                            <h3><Award size={20} style={{ color: '#10b981' }} /> Strategic Business Recommendations</h3>
+                            <h2><Award size={20} style={{ color: '#10b981' }} /> Strategic Business Recommendations</h2>
                             <div className="insights-grid">
                                 {recommendations.map((rec, idx) => (
                                     <div key={idx} className="recommendation-card">

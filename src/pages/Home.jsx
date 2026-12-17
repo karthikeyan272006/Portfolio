@@ -7,26 +7,28 @@ import {
 } from 'lucide-react';
 import { personalData } from '../data/personal';
 import { ProfileAvatar } from '../components/ProfileAvatar';
+import { SeoHead } from '../components/SeoHead';
+import { SITE_URL } from '../data/seo';
 
 export const Home = () => {
-    // Stagger animation container
+    // Stagger animation container (starts visible to protect LCP)
     const containerVariants = {
-        hidden: { opacity: 0 },
+        hidden: { opacity: 1 },
         visible: {
             opacity: 1,
             transition: {
-                staggerChildren: 0.15,
-                delayChildren: 0.1,
+                staggerChildren: 0.1,
+                delayChildren: 0.05,
             },
         },
     };
 
     const itemVariants = {
-        hidden: { opacity: 0, y: 25 },
+        hidden: { opacity: 1, y: 14 },
         visible: {
             opacity: 1,
             y: 0,
-            transition: { type: 'spring', stiffness: 260, damping: 20 }
+            transition: { type: 'spring', stiffness: 260, damping: 22 }
         },
     };
 
@@ -39,13 +41,30 @@ export const Home = () => {
     ];
 
     return (
-        <motion.div
-            className="home-page"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
-        >
+        <>
+            <SeoHead
+                title="Karthikeyan Portfolio | Data Analyst, SQL & Power BI Developer"
+                description="Karthikeyan Portfolio — Data Analyst, Business Intelligence Analyst, SQL Developer, and Power BI Developer specializing in SQL, Python, Pandas, DAX, and data visualization."
+                keywords="Karthikeyan Portfolio, Karthikeyan Data Analyst, Karthikeyan SQL Developer, Karthikeyan Power BI Developer, Data Analyst Portfolio, Business Intelligence Analyst"
+                path="/"
+                breadcrumbs={[{ name: 'Home', path: '/' }]}
+                schemaNodes={[
+                    {
+                        '@type': 'ProfilePage',
+                        '@id': `${SITE_URL}/#profilepage`,
+                        url: `${SITE_URL}/`,
+                        name: 'Karthikeyan Portfolio | Data Analyst, SQL & Power BI Developer',
+                        mainEntity: { '@id': `${SITE_URL}/#person` }
+                    }
+                ]}
+            />
+            <motion.div
+                className="home-page"
+                initial={{ opacity: 1 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3 }}
+            >
             {/* Hero Section */}
             <section className="hero-section container" style={{ padding: '4rem 1.5rem 3rem 1.5rem' }}>
                 <motion.div
@@ -285,6 +304,7 @@ export const Home = () => {
                 </div>
             </section>
         </motion.div>
+        </>
     );
 };
 

@@ -38,9 +38,12 @@ export const ProjectCard = ({ project }) => {
             <div className="project-image-wrapper" style={{ position: 'relative', overflow: 'hidden' }}>
                 <motion.img
                     src={displayImage}
-                    alt={title}
+                    alt={`${title} - ${category || 'Data Analytics'} project by Karthikeyan`}
+                    width={855}
+                    height={482}
                     className="project-image"
                     loading="lazy"
+                    decoding="async"
                     whileHover={{ scale: 1.06 }}
                     transition={{ duration: 0.3 }}
                 />

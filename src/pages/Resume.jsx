@@ -1,10 +1,22 @@
 import React from 'react';
-import { Download, FileText, ExternalLink, Mail, CheckCircle2 } from 'lucide-react';
+import { Download, FileText, ExternalLink, Mail } from 'lucide-react';
 import { personalData } from '../data/personal';
+import { SeoHead } from '../components/SeoHead';
 
 export const Resume = () => {
     return (
-        <div className="resume-page container" style={{ padding: '4rem 1.5rem', maxWidth: '760px' }}>
+        <>
+            <SeoHead
+                title="Resume (PDF) | Karthikeyan Data Analyst, SQL & Power BI Developer"
+                description="Download or view Karthikeyan's official Data Analyst and Business Intelligence Analyst resume (PDF) covering SQL, Python, Pandas, Power BI, DAX, and internship experience."
+                keywords="Karthikeyan Resume, Karthikeyan Data Analyst Resume, SQL Developer Resume, Power BI Developer Resume, Data Analyst Portfolio"
+                path="/resume"
+                breadcrumbs={[
+                    { name: 'Home', path: '/' },
+                    { name: 'Resume', path: '/resume' }
+                ]}
+            />
+            <div className="resume-page container" style={{ padding: '4rem 1.5rem', maxWidth: '760px' }}>
             <div className="section-header" style={{ marginBottom: '2.5rem' }}>
                 <span className="section-subtitle">Curriculum Vitae</span>
                 <h1 className="section-title">Resume Download</h1>
@@ -31,7 +43,7 @@ export const Resume = () => {
                     color: 'var(--accent-primary)',
                     display: 'flex',
                     alignItems: 'center',
-                    justify: 'center',
+                    justifyContent: 'center',
                     margin: '0 auto 1.5rem auto'
                 }}>
                     <FileText size={36} />
@@ -52,8 +64,9 @@ export const Resume = () => {
                 <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '1rem', flexWrap: 'wrap', marginBottom: '2.5rem' }}>
                     <a
                         href={personalData.socials.resumeFile}
-                        download="Karthikeyan_Resume.pdf"
+                        download="Karthikeyan_Data_Analyst_Resume.pdf"
                         className="btn btn-primary btn-lg"
+                        aria-label="Download Karthikeyan Data Analyst Resume PDF"
                         style={{ display: 'inline-flex', alignItems: 'center', gap: '0.6rem', padding: '0.85rem 2rem', fontSize: '1.05rem' }}
                     >
                         <Download size={20} /> Download Resume (PDF)
@@ -63,6 +76,7 @@ export const Resume = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn btn-outline btn-lg"
+                        aria-label="Open Karthikeyan Resume PDF in a new tab"
                         style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.85rem 1.75rem', fontSize: '1rem' }}
                     >
                         <ExternalLink size={18} /> View PDF
@@ -91,5 +105,6 @@ export const Resume = () => {
                 </div>
             </div>
         </div>
+        </>
     );
 };

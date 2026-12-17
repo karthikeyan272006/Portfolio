@@ -1,9 +1,9 @@
 export const personalData = {
     name: "Karthikeyan",
     titles: ["Data Analyst", "Business Analyst", "BI Analyst"],
-    headline: "Data Analyst | Business Analyst | BI Analyst",
-    shortIntro: "I transform raw data into meaningful insights using SQL, Python, Pandas, and Power BI to support data-driven business decisions.",
-    aboutBio: "I am an aspiring Data Analyst and Business Analyst with hands-on experience in SQL, Python, Pandas, and Power BI. I enjoy working with raw datasets, cleaning and transforming data, identifying patterns, and creating dashboards that communicate actionable business insights.\n\nI am continuously improving my analytical, technical, and business skills through practical projects.",
+    headline: "Data Analyst | SQL & Power BI Developer | Business Intelligence Analyst",
+    shortIntro: "Welcome to Karthikeyan's Data Analyst Portfolio. I transform raw data into actionable business insights using SQL, Python, Pandas, and interactive Power BI dashboards.",
+    aboutBio: "I am Karthikeyan, an aspiring Data Analyst, Business Intelligence Analyst, SQL Developer, and Power BI Developer with hands-on experience in SQL, Python, Pandas, and Power BI. I enjoy working with raw datasets, cleaning and transforming data, identifying patterns, and creating interactive dashboards that communicate actionable business insights.\n\nI am continuously improving my analytical, technical, and business intelligence skills through practical SQL, Python, and Power BI dashboard projects.",
     whatIDo: [
         {
             title: "Data Cleaning",
@@ -40,7 +40,7 @@ export const personalData = {
         github: "https://github.com/karthikeyan272006",
         linkedin: "https://www.linkedin.com/in/karthikeyans272006",
         email: "karthikeyansivakumar27@gmail.com",
-        resumeFile: "/karthikeyan resume.pdf"
+        resumeFile: "/karthikeyan-resume.pdf"
     },
     contactText: "I am open to opportunities in Data Analytics, Business Analysis, and Business Intelligence."
 };

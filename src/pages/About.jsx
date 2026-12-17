@@ -2,17 +2,58 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { personalData } from '../data/personal';
 import { ProfileAvatar } from '../components/ProfileAvatar';
-import * as Icons from 'lucide-react';
-import { UserCheck, Target, Award, Sparkles } from 'lucide-react';
+import { SeoHead } from '../components/SeoHead';
+import { SITE_URL } from '../data/seo';
+import {
+    UserCheck,
+    Target,
+    Award,
+    Sparkles,
+    Database,
+    BarChart2,
+    Terminal,
+    PieChart,
+    Layout,
+    TrendingUp
+} from 'lucide-react';
+
+const SERVICE_ICON_MAP = {
+    Database,
+    BarChart2,
+    Terminal,
+    PieChart,
+    Layout,
+    TrendingUp
+};
 
 export const About = () => {
     const renderIcon = (iconName) => {
-        const IconComponent = Icons[iconName] || Icons.BarChart2;
+        const IconComponent = SERVICE_ICON_MAP[iconName] || BarChart2;
         return <IconComponent size={22} />;
     };
 
     return (
-        <motion.div
+        <>
+            <SeoHead
+                title="About Karthikeyan | Data Analyst & Business Intelligence Analyst"
+                description="Learn about Karthikeyan, a Data Analyst, SQL Developer, and Power BI Developer focused on data cleaning, exploratory data analysis, DAX, and BI dashboards."
+                keywords="Karthikeyan Data Analyst, Karthikeyan Portfolio, Business Intelligence Analyst, Karthikeyan SQL Developer, Karthikeyan Power BI Developer"
+                path="/about"
+                breadcrumbs={[
+                    { name: 'Home', path: '/' },
+                    { name: 'About', path: '/about' }
+                ]}
+                schemaNodes={[
+                    {
+                        '@type': 'AboutPage',
+                        '@id': `${SITE_URL}/about#webpage`,
+                        url: `${SITE_URL}/about`,
+                        name: 'About Karthikeyan | Data Analyst & Business Intelligence Analyst',
+                        mainEntity: { '@id': `${SITE_URL}/#person` }
+                    }
+                ]}
+            />
+            <motion.div
             className="about-page container"
             style={{ padding: '3rem 1.5rem 5rem 1.5rem' }}
             initial={{ opacity: 0, y: 15 }}
@@ -54,19 +95,19 @@ export const About = () => {
                 {/* Circular Profile Avatar Container */}
                 <div style={{ textAlign: 'center' }}>
                     <ProfileAvatar size="lg" showBadge={true} />
-                    <h3 style={{ marginTop: '1.25rem', fontSize: '1.35rem', fontWeight: '800', color: 'var(--text-primary)' }}>
+                    <h2 style={{ marginTop: '1.25rem', fontSize: '1.35rem', fontWeight: '800', color: 'var(--text-primary)' }}>
                         {personalData.name}
-                    </h3>
+                    </h2>
                     <p style={{ fontSize: '0.875rem', color: 'var(--accent-primary)', fontWeight: '700' }}>
-                        Data & Business Analyst
+                        Data &amp; Business Intelligence Analyst
                     </p>
                 </div>
 
                 {/* Bio Content */}
                 <div className="about-bio-text">
-                    <h3 style={{ fontSize: '1.4rem', fontWeight: '800', marginBottom: '1rem', color: 'var(--text-primary)' }}>
-                        Driven by Insight & Accuracy
-                    </h3>
+                    <h2 style={{ fontSize: '1.4rem', fontWeight: '800', marginBottom: '1rem', color: 'var(--text-primary)' }}>
+                        Driven by Insight &amp; Accuracy
+                    </h2>
                     {personalData.aboutBio.split('\n\n').map((paragraph, idx) => (
                         <p key={idx} style={{ fontSize: '1.025rem', color: 'var(--text-secondary)', lineHeight: 1.75, marginBottom: '1rem' }}>
                             {paragraph}
@@ -118,5 +159,6 @@ export const About = () => {
                 </div>
             </div>
         </motion.div>
+        </>
     );
 };

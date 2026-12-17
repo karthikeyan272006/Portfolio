@@ -12,7 +12,7 @@ export const Footer = () => {
             <div className="container footer-container">
                 <div className="footer-top">
                     <div className="footer-brand">
-                        <h3>{personalData.name}</h3>
+                        <h2>{personalData.name}</h2>
                         <p>{personalData.headline}</p>
                     </div>
 

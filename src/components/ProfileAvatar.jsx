@@ -1,19 +1,19 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import defaultProfileImg from '../assets/profile.png';
+import defaultProfileImg from '../assets/karthikeyan-data-analyst.jpg';
 
 export const ProfileAvatar = ({
     src = defaultProfileImg,
-    alt = "Karthikeyan - Data Analyst Profile Picture",
+    alt = "Karthikeyan - Data Analyst, SQL and Power BI Developer",
     size = 'lg',
     showBadge = true,
     className = ''
 }) => {
     const sizeMap = {
-        sm: { container: '90px', halo: '-6px', border: '3px' },
-        md: { container: '150px', halo: '-8px', border: '4px' },
-        lg: { container: '230px', halo: '-10px', border: '4px' },
-        xl: { container: '290px', halo: '-12px', border: '5px' },
+        sm: { container: '90px', pixels: 90, halo: '-6px', border: '3px' },
+        md: { container: '150px', pixels: 150, halo: '-8px', border: '4px' },
+        lg: { container: '230px', pixels: 230, halo: '-10px', border: '4px' },
+        xl: { container: '290px', pixels: 290, halo: '-12px', border: '5px' },
     };
 
     const currentSize = sizeMap[size] || sizeMap.lg;
@@ -78,6 +78,11 @@ export const ProfileAvatar = ({
                 <img
                     src={profileSrc}
                     alt={alt}
+                    width={currentSize.pixels}
+                    height={currentSize.pixels}
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
                     onError={(e) => {
                         e.target.onerror = null;
                         e.target.src = defaultProfileImg;

@@ -21,9 +21,9 @@ export const CertificationCard = ({ cert }) => {
                         </span>
                     </div>
 
-                    <h3 className="cert-title" style={{ fontSize: '1.15rem', fontWeight: '700', marginBottom: '0.25rem', color: 'var(--text-primary)' }}>
+                    <h2 className="cert-title" style={{ fontSize: '1.15rem', fontWeight: '700', marginBottom: '0.25rem', color: 'var(--text-primary)' }}>
                         {name}
-                    </h3>
+                    </h2>
                     <p className="cert-provider" style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', fontWeight: '600' }}>
                         {provider}
                     </p>

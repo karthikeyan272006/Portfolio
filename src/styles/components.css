@@ -200,6 +200,7 @@
     gap: 1.5rem;
 }
 
+.footer-brand h2,
 .footer-brand h3 {
     font-size: 1.25rem;
     font-weight: 800;

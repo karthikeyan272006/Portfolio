@@ -1,13 +1,71 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import * as Icons from 'lucide-react';
+import {
+    Code,
+    Table,
+    Cpu,
+    Filter,
+    Search,
+    PieChart,
+    Database,
+    GitMerge,
+    Layers,
+    FileText,
+    Sliders,
+    Activity,
+    GitBranch,
+    Workflow,
+    BarChart3,
+    Calculator,
+    Box,
+    Target,
+    LayoutGrid,
+    Bookmark,
+    Cloud,
+    Server,
+    FileSpreadsheet,
+    Github,
+    BookOpen,
+    Terminal,
+    CheckCircle2
+} from 'lucide-react';
+
+const SKILL_ICON_MAP = {
+    Code,
+    Table,
+    Cpu,
+    Filter,
+    Search,
+    PieChart,
+    Database,
+    GitMerge,
+    Layers,
+    FileText,
+    Sliders,
+    Activity,
+    GitBranch,
+    Workflow,
+    BarChart3,
+    Calculator,
+    Box,
+    Target,
+    LayoutGrid,
+    Bookmark,
+    Cloud,
+    Server,
+    FileSpreadsheet,
+    Github,
+    BookOpen,
+    Terminal,
+    CheckCircle2
+};
 
 export const SkillCard = ({ category }) => {
     const { category: title, description, skills = [] } = category;
     const [activeSkill, setActiveSkill] = useState(null);
 
     const renderIcon = (iconName, size = 16) => {
-        const IconComponent = Icons[iconName] || Icons.Code;
+        const IconComponent = SKILL_ICON_MAP[iconName] || Code;
         return <IconComponent size={size} />;
     };
 
@@ -30,9 +88,9 @@ export const SkillCard = ({ category }) => {
         >
             {/* Card header */}
             <div className="skill-category-header" style={{ marginBottom: '0.5rem' }}>
-                <h3 className="skill-category-title" style={{ fontSize: '1.3rem', fontWeight: '800', color: 'var(--text-primary)' }}>
+                <h2 className="skill-category-title" style={{ fontSize: '1.3rem', fontWeight: '800', color: 'var(--text-primary)' }}>
                     {title}
-                </h3>
+                </h2>
             </div>
             <p className="skill-category-desc" style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '1.5rem' }}>
                 {description}

@@ -10,9 +10,9 @@ export const Timeline = ({ items = [], type = 'experience' }) => {
                     <div className="timeline-card">
                         <div className="timeline-header">
                             <div>
-                                <h3 className="timeline-role">
+                                <h2 className="timeline-role">
                                     {type === 'experience' ? item.role : item.degree}
-                                </h3>
+                                </h2>
                                 <div className="timeline-company">
                                     {type === 'experience' ? item.company : item.institution}
                                 </div>

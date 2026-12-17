@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { skillCategories } from '../data/skills';
 import { SkillCard } from '../components/SkillCard';
+import { SeoHead } from '../components/SeoHead';
 
 const ALL_TAB = 'All';
 
@@ -15,15 +16,26 @@ export const Skills = () => {
         : skillCategories.filter(c => c.category === activeTab);
 
     return (
-        <div className="skills-page container" style={{ padding: '3rem 1.5rem' }}>
-            {/* Section Header */}
-            <div className="section-header">
-                <span className="section-subtitle">Technical Proficiency</span>
-                <h1 className="section-title">Skills &amp; Toolstack</h1>
-                <p className="section-description">
-                    Categorized analytical toolkit across programming, SQL database management, BI visualization, and cloud environments.
-                </p>
-            </div>
+        <>
+            <SeoHead
+                title="Skills & Tech Stack | Karthikeyan SQL, Python & Power BI Developer"
+                description="Explore Karthikeyan's technical skills in SQL, MySQL, Python, Pandas, NumPy, Power BI, DAX, Data Modeling, Excel, and AWS for data analytics and business intelligence."
+                keywords="Karthikeyan SQL Developer, Karthikeyan Power BI Developer, SQL, Python, Pandas, Power BI, DAX, Data Visualization, Business Intelligence Analyst"
+                path="/skills"
+                breadcrumbs={[
+                    { name: 'Home', path: '/' },
+                    { name: 'Skills', path: '/skills' }
+                ]}
+            />
+            <div className="skills-page container" style={{ padding: '3rem 1.5rem' }}>
+                {/* Section Header */}
+                <div className="section-header">
+                    <span className="section-subtitle">Technical Proficiency</span>
+                    <h1 className="section-title">Skills &amp; Toolstack</h1>
+                    <p className="section-description">
+                        Categorized analytical toolkit across Python data analysis, SQL database querying, Power BI visualization, and cloud environments.
+                    </p>
+                </div>
 
             {/* Filter Tabs */}
             <div
@@ -87,5 +99,6 @@ export const Skills = () => {
                 </motion.div>
             </AnimatePresence>
         </div>
+        </>
     );
 };

@@ -32,7 +32,7 @@ export const projects = [
     category: "Power BI",
     description: "End-to-end Power BI dashboard analyzing BlinkIT's grocery sales data — covering outlet performance, item-type revenue splits, and tier-wise sales trends across locations.",
     tools: ["Power BI", "DAX", "Excel", "Data Modeling"],
-    image: "/blinkit%20dashboard/dashboard_snap.png",
+    image: "/project/blinkit-sales-performance/blinkit-power-bi-sales-dashboard.jpg",
     github: "https://github.com/karthikeyan272006/data_analysis_project/",
     demo: "",
     // Power BI "Publish to Web" embed URL — paste your link here (e.g. https://app.powerbi.com/view?r=...)
@@ -56,9 +56,9 @@ export const projects = [
     analysis: "Built DAX measures for total sales, average sales per outlet, item count, and average ratings. Segmented analysis by outlet tier, outlet size, item fat content, and item type.",
     visualizations: [
       {
-        title: "BlinkIT Sales Dashboard",
-        url: "/blinkit%20dashboard/dashboard_snap.png",
-        caption: "Power BI dashboard showing KPI cards, outlet performance by tier, item type breakdown, and fat content analysis."
+        title: "BlinkIT Grocery Sales Performance Power BI Dashboard",
+        url: "/project/blinkit-sales-performance/blinkit-power-bi-sales-dashboard.jpg",
+        caption: "Power BI dashboard built by Karthikeyan showing KPI cards, outlet performance by tier, item type revenue breakdown, and fat content analysis."
       }
     ],
     insights: [

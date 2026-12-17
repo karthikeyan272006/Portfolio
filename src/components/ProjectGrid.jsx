@@ -1,8 +1,28 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import * as Icons from 'lucide-react';
+import {
+    BarChart3,
+    Database,
+    Code,
+    TrendingUp,
+    Cpu,
+    LayoutGrid,
+    FolderPlus,
+    Folder
+} from 'lucide-react';
 import { ProjectCard } from './ProjectCard';
-import { PROJECT_SECTIONS, getProjectsBySection } from '../data/projects';
+import { getProjectsBySection } from '../data/projects';
+
+const ICON_MAP = {
+    BarChart3,
+    Database,
+    Code,
+    TrendingUp,
+    Cpu,
+    LayoutGrid,
+    FolderPlus,
+    Folder
+};
 
 const ALL_KEY = 'All';
 
@@ -23,7 +43,7 @@ export const ProjectGrid = () => {
         : sections.filter(s => s.key === activeFilter);
 
     const renderIcon = (name, size = 16) => {
-        const Icon = Icons[name] || Icons.Folder;
+        const Icon = ICON_MAP[name] || Folder;
         return <Icon size={size} />;
     };
 
@@ -110,7 +130,7 @@ export const ProjectGrid = () => {
                             style={{ textAlign: 'center', padding: '4rem 2rem' }}
                         >
                             <div className="empty-icon-box" style={{ margin: '0 auto 1rem' }}>
-                                <Icons.FolderPlus size={32} />
+                                <FolderPlus size={32} />
                             </div>
                             <h3 style={{ color: 'var(--text-primary)', marginBottom: '0.5rem' }}>No Projects Here Yet</h3>
                             <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
